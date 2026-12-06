@@ -81,22 +81,21 @@ COMMIT;
 
 ## 데이터베이스 연결 설정
 
-데이터베이스 연결 정보는 로컬 환경에서 별도로 구성해야 합니다. 저장소에는 보안을 위해 실제 Oracle 사용자명과 비밀번호를 포함하지 않습니다.
+데이터베이스 연결 정보는 `src/main/resources/db-local.properties`에서 관리합니다. 최초 실행 시 공개 예제 파일을 복사합니다.
 
-`root-context.xml`의 `hikariDataSource` 빈에 로컬 Oracle 환경에 맞는 값을 설정합니다.
-
-```xml
-<property name="jdbcUrl"
-          value="jdbc:oracle:thin:@localhost:1521/{SERVICE_NAME}"/>
-<property name="username" value="{DB_USERNAME}"/>
-<property name="password" value="{DB_PASSWORD}"/>
+```shell
+copy src\main\resources\db-local.properties.example src\main\resources\db-local.properties
 ```
 
-- `{SERVICE_NAME}`: Oracle 서비스명
-- `{DB_USERNAME}`: Oracle 사용자명
-- `{DB_PASSWORD}`: Oracle 비밀번호
+복사한 `db-local.properties`에 로컬 Oracle 환경에 맞는 값을 입력합니다.
 
-실제 접속정보가 포함된 설정 파일은 Git에 커밋하지 마세요. 운영 환경에서는 환경 변수, JNDI 또는 외부 properties 파일로 접속정보를 분리하는 것을 권장합니다.
+```properties
+DB_URL=jdbc:oracle:thin:@localhost:1521/{SERVICE_NAME}
+DB_USERNAME={DB_USERNAME}
+DB_PASSWORD={DB_PASSWORD}
+```
+
+`root-context.xml`은 이 파일의 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` 값을 불러옵니다. 실제 접속정보가 포함된 `db-local.properties`는 `.gitignore`에 등록되어 있으므로 Git에 커밋하지 않고, `db-local.properties.example`만 커밋합니다.
 
 ## 빌드 및 실행
 

@@ -14,12 +14,13 @@
        https://www.springframework.org/schema/tx/spring-tx.xsd">
     <!-- ""안에 넣기 -->
     <context:component-scan base-package="min.spring.dept"/>
+    <context:property-placeholder location="classpath:db-local.properties"/>
 
     <bean class="com.zaxxer.hikari.HikariDataSource" id="hikariDataSource" destroy-method="close">
         <property name="driverClassName" value="oracle.jdbc.OracleDriver"/>
-        <property name="jdbcUrl" value="jdbc:oracle:thin:@localhost:1521/freepdb1"/>
-        <property name="username" value="scott"/>
-        <property name="password" value="tiger"/>
+        <property name="jdbcUrl" value="${DB_URL}"/>
+        <property name="username" value="${DB_USERNAME}"/>
+        <property name="password" value="${DB_PASSWORD}"/>
     </bean>
     <bean class="org.springframework.jdbc.core.JdbcTemplate" id="jdbcTemplate">
         <property name="dataSource" ref="hikariDataSource"/>
