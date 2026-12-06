@@ -81,15 +81,22 @@ COMMIT;
 
 ## 데이터베이스 연결 설정
 
-현재 연결 정보는 [`root-context.xml`](src/main/webapp/WEB-INF/spring/root-context.xml)의 `hikariDataSource` 빈에 정의되어 있습니다.
+데이터베이스 연결 정보는 로컬 환경에서 별도로 구성해야 합니다. 저장소에는 보안을 위해 실제 Oracle 사용자명과 비밀번호를 포함하지 않습니다.
+
+`root-context.xml`의 `hikariDataSource` 빈에 로컬 Oracle 환경에 맞는 값을 설정합니다.
 
 ```xml
-<property name="jdbcUrl" value="jdbc:oracle:thin:@localhost:1521/freepdb1"/>
-<property name="username" value="scott"/>
-<property name="password" value="tiger"/>
+<property name="jdbcUrl"
+          value="jdbc:oracle:thin:@localhost:1521/{SERVICE_NAME}"/>
+<property name="username" value="{DB_USERNAME}"/>
+<property name="password" value="{DB_PASSWORD}"/>
 ```
 
-로컬 Oracle 환경에 맞게 URL, 사용자명, 비밀번호를 변경한 뒤 실행합니다. 현재 설정에는 개발용 접속 정보가 평문으로 포함되어 있으므로 운영 환경에서는 환경 변수, JNDI 또는 별도의 외부 설정으로 분리해야 합니다.
+- `{SERVICE_NAME}`: Oracle 서비스명
+- `{DB_USERNAME}`: Oracle 사용자명
+- `{DB_PASSWORD}`: Oracle 비밀번호
+
+실제 접속정보가 포함된 설정 파일은 Git에 커밋하지 마세요. 운영 환경에서는 환경 변수, JNDI 또는 외부 properties 파일로 접속정보를 분리하는 것을 권장합니다.
 
 ## 빌드 및 실행
 
