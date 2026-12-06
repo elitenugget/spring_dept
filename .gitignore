@@ -333,3 +333,9 @@ wallet/
 tnsnames.ora
 sqlnet.ora
 # End of https://www.toptal.com/developers/gitignore/api/java,maven,intellij,eclipse,visualstudiocode,windows,macos
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Smart Tomcat
+.smarttomcat/
