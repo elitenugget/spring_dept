@@ -303,4 +303,33 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+# Spring Tool Suite
+.springBeans
+.sts4-cache/
+.settings/
+.project
+.classpath
+
+# Spring 실행 중 생성될 수 있는 파일
+*.log
+logs/
+
+# 외부 설정 및 비밀정보를 분리할 경우
+application-local.properties
+application-local.yml
+
+# Oracle 접속정보 및 로컬 환경설정
+db.properties
+db-local.properties
+oracle.properties
+.env
+.env.*
+
+# Oracle Wallet을 사용하는 경우
+wallet/
+*.sso
+*.p12
+*.jks
+tnsnames.ora
+sqlnet.ora
 # End of https://www.toptal.com/developers/gitignore/api/java,maven,intellij,eclipse,visualstudiocode,windows,macos
