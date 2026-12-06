@@ -113,6 +113,41 @@ http://localhost:8080/spring-1.0-SNAPSHOT/
 
 WAR 파일을 `spring_dept.war`로 변경해 배포하면 컨텍스트 경로는 `/spring_dept`가 됩니다. IDE에서 Tomcat을 실행하는 경우에는 서버 설정에 지정한 Application context를 기준으로 접속합니다.
 
+## Git 제외 설정
+
+이 저장소의 [`.gitignore`](.gitignore)는 다음 개발 환경을 기준으로 구성되어 있습니다.
+
+```text
+Java, Maven, IntelliJ, Eclipse, VisualStudioCode, Windows, macOS
+```
+
+Spring Framework와 Oracle은 별도의 gitignore 생성 키워드가 필요하지 않습니다. Spring 관련 IDE 캐시와 로그는 기존 Java·Maven·IDE 규칙으로 제외하고, Oracle은 데이터베이스 자체가 아니라 로컬 접속정보와 Wallet 같은 민감 파일만 직접 제외합니다.
+
+```gitignore
+# Spring Tool Suite 및 로그
+.springBeans
+.sts4-cache/
+*.log
+logs/
+
+# Oracle 로컬 접속정보
+db.properties
+db-local.properties
+oracle.properties
+.env
+.env.*
+
+# Oracle Wallet 및 네트워크 설정
+wallet/
+*.sso
+*.p12
+*.jks
+tnsnames.ora
+sqlnet.ora
+```
+
+`src/`, `pom.xml`, `.mvn/`, Spring XML 설정 파일 및 MyBatis 매퍼는 애플리케이션을 빌드하는 데 필요하므로 Git에 포함합니다. 반면 실제 비밀번호가 들어 있는 로컬 설정이나 Wallet 파일은 커밋하지 않습니다.
+
 ## 개발 시 유의사항
 
 - Spring Boot 전용 설정과 기능을 사용하지 않습니다.
